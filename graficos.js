@@ -98,3 +98,18 @@ setTimeout(function(){
   torroes.count=n;torroes.castShadow=true;torroes.receiveShadow=true;scene.add(torroes);
  }catch(e){}
 },5000);
+// ÁGUA EM TODOS OS RIOS ACACIO MODS
+setTimeout(function(){
+ try{
+  scene.traverse(function(o){
+   if(o.isMesh&&o.material&&o.material.color){
+    const c=o.material.color;
+    if(c.b>.5&&c.b>c.r*1.4&&c.b>c.g*1.1){
+     o.material=o.material.clone();
+     o.material.transparent=true;o.material.opacity=.85;
+     o.material.shininess=120;
+    }
+   }
+  });
+ }catch(e){}
+},7000);
